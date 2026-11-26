@@ -10,6 +10,7 @@ import { computeRtcIdentityRaw } from "matrix-js-sdk/lib/matrixrtc/membershipDat
 import type { AppConfig } from "../config/schema.js";
 import { withTimeout } from "../util/time.js";
 
+const matrixRtcRoomSlotId = "m.call#room";
 const tokenResponseSchema = z.object({ url: z.string().url(), jwt: z.string().min(1) }).loose();
 const jwtPayloadSchema = z.object({
   sub: z.string(),
@@ -78,7 +79,7 @@ function decodeJwt(jwt: string): z.output<typeof jwtPayloadSchema> {
 }
 
 export function livekitRoomAliasFor(roomId: string): string {
-  return createHash("sha256").update(JSON.stringify([roomId, "m.call#ROOM"])).digest("base64").replace(/=+$/, "");
+  return createHash("sha256").update(JSON.stringify([roomId, matrixRtcRoomSlotId])).digest("base64").replace(/=+$/, "");
 }
 
 function assertAuthorization(authorization: LivekitAuthorization, roomId: string): LivekitAuthorization {
@@ -130,7 +131,7 @@ export async function authorizeLivekit(client: MatrixClient, selection: LivekitT
       client._unstable_getLivekitToken({
         url: selection.transport.url,
         room_id: roomId,
-        slot_id: "m.call#ROOM",
+        slot_id: matrixRtcRoomSlotId,
         member_id: selection.memberId,
       }),
       timeoutMs,

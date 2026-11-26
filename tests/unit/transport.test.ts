@@ -38,8 +38,8 @@ afterEach(() => {
 });
 
 describe("LiveKit transport", () => {
-  it("derives the MatrixRTC room/slot alias used by lk-jwt-service", () => {
-    expect(livekitRoomAliasFor("!room:example.org")).toBe("TK4o8wNCXi5t5936bOvIzE/X3XFc7cgp3jGRDqK0j5E");
+  it("derives the stable MatrixRTC room/slot alias used by lk-jwt-service", () => {
+    expect(livekitRoomAliasFor("!room:example.org")).toBe("7GA+kQD3mMQfLS9KmBnMOFvKRSGhnWx6aRMOpJg8evw");
   });
 
   it("prefers legacy service authentication and preserves MatrixRTC identity", async () => {
@@ -91,7 +91,7 @@ describe("LiveKit transport", () => {
     expect(client._unstable_getLivekitToken).toHaveBeenCalledWith({
       url: "wss://sfu.example.org",
       room_id: "!room:example.org",
-      slot_id: "m.call#ROOM",
+      slot_id: "m.call#room",
       member_id: selection.memberId,
     });
   });
